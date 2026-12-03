@@ -3,9 +3,25 @@
     "dockerComposeFile": "docker-compose.yml",
     "service": "app",
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+    "features": {
+        "ghcr.io/devcontainers/features/git-lfs:1": {
+            "autoPull": true
+        }
+    },
+
     "forwardPorts": [5432, 8501],
     "containerEnv": {
         "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/app"
     },
-    "postCreateCommand": "pip install --user -r requirements.txt"
+    "postCreateCommand": "git lfs install && python -m pip install --user -r requirements.txt",
+
+    "customizations": {
+        "vscode": {
+            "extensions": ["ms-python.python", "ms-python.vscode-pylance"],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
+            }
+        }
+    }
 }
