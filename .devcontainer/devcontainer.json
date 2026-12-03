@@ -3,9 +3,9 @@
     "dockerComposeFile": "docker-compose.yml",
     "service": "app",
     "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-    "forwardPorts": [5432],
+    "forwardPorts": [5432, 8501],
     "containerEnv": {
         "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/app"
     },
-    "postCreateCommand": "pip install --user psycopg[binary]"
+    "postCreateCommand": "pip install --user -r requirements.txt"
 }
