@@ -1,0 +1,11 @@
+﻿{
+    "name": "Python 3.14 + Postgres",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+    "forwardPorts": [5432],
+    "containerEnv": {
+        "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/app"
+    },
+    "postCreateCommand": "pip install --user psycopg[binary]"
+}
