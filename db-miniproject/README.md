@@ -49,9 +49,7 @@ ORDER BY a.faellig_am;
 
 ## Auführen der App
 
-Falls die Datenbank "miniproject" noch nicht erstellt wurde, kann man diese mit folgendem command erstellen:
-`python setup_db.py`
-
 1. `pip install -r requirements.txt`
-2. `python setup_db.py`
-3. `streamlit run streamlit_app.py`
+2. Falls die Datenbank «miniproject» noch nicht existiert: `python create_db.py`
+3. `python setup_db.py`
+4. `streamlit run streamlit_app.py`
