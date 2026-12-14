@@ -1,0 +1,7 @@
+﻿streamlit
+SQLAlchemy
+psycopg2-binary
+psycopg[binary]
+pandas
+watchdog
+toml
