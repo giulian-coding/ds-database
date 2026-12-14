@@ -4,7 +4,6 @@ import toml
 import os
 import sys
 
-# Configuration
 SECRETS_FILE = ".streamlit/secrets.toml"
 
 def load_db_config():
@@ -17,7 +16,6 @@ def load_db_config():
     try:
         with open(SECRETS_FILE, "r") as f:
             secrets = toml.load(f)
-            # Extract credentials from the [connections.postgresql] section
             return secrets["connections"]["postgresql"]
     except KeyError:
         print(f"❌ Error: Could not find [connections.postgresql] section in {SECRETS_FILE}")
@@ -29,12 +27,10 @@ def load_db_config():
 def main():
     print("🚀 Starting Database Creation...\n")
 
-    # 1. Load Config
     config = load_db_config()
     db_name = config["database"]
     print(f"🔑 Loaded credentials for user '{config['username']}' on '{config['host']}'")
 
-    # 2. Connect to default 'postgres' DB (the target DB does not exist yet)
     try:
         conn = psycopg2.connect(
             host=config["host"],
@@ -43,12 +39,11 @@ def main():
             user=config["username"],
             password=config["password"]
         )
-        conn.autocommit = True  # CREATE DATABASE cannot run inside a transaction
+        conn.autocommit = True
     except Exception as e:
         print(f"❌ Failed to connect to server: {e}")
         sys.exit(1)
 
-    # 3. Create database if it does not exist
     with conn.cursor() as cur:
         cur.execute("SELECT 1 FROM pg_database WHERE datname = %s", (db_name,))
         if cur.fetchone():

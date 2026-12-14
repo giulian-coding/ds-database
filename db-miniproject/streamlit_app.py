@@ -21,7 +21,7 @@ OFFENE_AUSLEIHEN = """
 
 
 def main():
-    st.title('Mediathek – Ausleihverwaltung')
+    st.title('Mediathek - Ausleihverwaltung')
 
     conn = st.connection("postgresql", type="sql")
 
