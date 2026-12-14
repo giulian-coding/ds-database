@@ -3,6 +3,7 @@ import toml
 import os
 import sys
 
+# Configuration
 SECRETS_FILE = ".streamlit/secrets.toml"
 FILES_TO_EXECUTE = ["create_tables.sql", "sample_data.sql"]
 
@@ -16,6 +17,7 @@ def load_db_config():
     try:
         with open(SECRETS_FILE, "r") as f:
             secrets = toml.load(f)
+            # Extract credentials from the [connections.postgresql] section
             return secrets["connections"]["postgresql"]
     except KeyError:
         print(f"❌ Error: Could not find [connections.postgresql] section in {SECRETS_FILE}")
@@ -45,9 +47,11 @@ def execute_sql_file(cursor, filename):
 def main():
     print("🚀 Starting Database Setup...\n")
     
+    # 1. Load Config
     config = load_db_config()
     print(f"🔑 Loaded credentials for user '{config['username']}' on '{config['host']}'")
 
+    # 2. Connect to DB
     try:
         conn = psycopg2.connect(
             host=config["host"],
@@ -61,6 +65,7 @@ def main():
         print(f"❌ Failed to connect to database: {e}")
         sys.exit(1)
 
+    # 3. Execute Scripts
     with conn.cursor() as cur:
         for sql_file in FILES_TO_EXECUTE:
             success = execute_sql_file(cur, sql_file)
