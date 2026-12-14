@@ -12,7 +12,7 @@ Die Mediathek ist eine kleine Verwaltungs-App für eine Bibliothek. Sie verwalte
 Das Modell hat vier Entitätstypen: MITGLIED, MEDIUM, KATEGORIE und AUSLEIHE (Attribute siehe Diagramm). Die Beziehungstypen sind:
 
 - taetigt (MITGLIED - AUSLEIHE, 1:N): Ein Mitglied hat beliebig viele Ausleihen. Jede Ausleihe gehört zu genau einem Mitglied.
-- wird_ausgeliehen_in (MEDIUM - AUSLEIHE, 1:N): Ein Medium kann mehrmals ausgeliehen werden. Jede Ausleihe betrifftW genau ein Medium.
+- wird_ausgeliehen_in (MEDIUM - AUSLEIHE, 1:N): Ein Medium kann mehrmals ausgeliehen werden. Jede Ausleihe betrifft genau ein Medium.
 - gehoert_zu (MEDIUM - KATEGORIE, M:N): Ein Medium kann in mehreren Kategorien sein, und eine Kategorie umfasst mehrere Medien. Daraus wird im relationalen Modell die Zwischentabelle medium_kategorie.
 
 AUSLEIHE ist ein eigener Entitätstyp und keine M:N-Beziehung. So kann dasselbe Mitglied ein Medium mehrmals ausleihen, und jede Ausleihe hat ihre eigenen Daten (ausleihdatum, faellig_am, rueckgabedatum).
